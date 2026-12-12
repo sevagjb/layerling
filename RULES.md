@@ -1,4 +1,4 @@
-# Arabic for layerling: evening check (rules for the scheduled task)
+# Arabic for layerling: weekly batch (rules)
 
 Owner: Sevag Barsoumian (GitHub sevagjb), native Arabic speaker. He reviews every text himself.
 Upstream: https://github.com/henmedia/layerling (maintainer Stefan). Fork: https://github.com/sevagjb/layerling.
@@ -6,8 +6,8 @@ Upstream: https://github.com/henmedia/layerling (maintainer Stefan). Fork: https
 ## Hard rules
 - Never commit to the fork's `main`. Work only on a new branch `ar-batch-YYYY-MM-DD` made from upstream `main`.
 - Never open a pull request and never comment on GitHub. Sevag clicks the pull request himself.
-- Pull-request text: keep the line "🤖 Generated with [Claude Code](https://claude.com/claude-code)", but never put a session link in it.
-- Commits: author `Sevag Barsoumian <sevagjbarsoumian@gmail.com>`, with the Co-Authored-By / Claude-Session trailers from the session's attribution reminder.
+- Pull-request text, commits and comments: no Claude signature, no "Generated with" line, no Co-Authored-By or session trailers, no session links.
+- Commits: author `Sevag Barsoumian <sevagjbarsoumian@gmail.com>`, message only.
 - Do not change anything that is not Arabic (no English, no code), except `docs/guide/ar/**`, `apps/web/src/lib/messages.ar.ts` and the `ar` fields in `apps/web/src/lib/whatsNew.json`.
 - Edit messages.ar.ts directly. Keep Stefan's own Arabic additions unless they break the glossary (then fix and list them).
 
@@ -25,17 +25,16 @@ If PENDING.md exists on this branch, read it first: it is a snapshot Sevag asked
 - Counts: Arabic has six plural forms and one string per key, so write counts in the colon form, e.g. "أُعيدت أجسام: {count}".
 - Key names and shortcut letters always stay Latin, exactly as in English: in the interface as plain text like "(L)", "Ctrl+K", "Shift+نقرة"; in the guide with the [[Key]] markup; never an Arabic letter for a key.
 - Guide markup stays exactly as in English: {{ui:key}}, [[Key]], {{value:X}}, {{shortcuts}}, (shot:...), (chapter:...), code in backticks.
-- A guide heading that something links to (anchor) gets its English heading in parentheses, e.g. `## حذف وجه (Deleting faces)`, because slugify drops Arabic letters.
+- Arabic guide headings and FAQ links carry no English in brackets (removed 28 Nov 2026, agreed with Stefan; anchors are matched per section).
 - Modern Standard Arabic, Western digits, "مم" for millimetre. Error messages that the program shows in English stay in English, quoted.
-- Known open fix: the interface has «شطب مستدير» for Chamfillet (edge.chamfillet and related keys); it must be «شطف مستدير» / «شطف وتدوير». Fix it in the first batch.
 
-## Arabic written by others (check every evening)
+## Arabic written by others (check every batch)
 Stefan and other contributors sometimes add Arabic themselves (first drafts, often machine-made), e.g. a new field in messages.ar.ts or a paragraph in docs/guide/ar. These do not show up as "missing".
 - Look at `git log <guide_synced_at>..origin/main` for commits that touch `apps/web/src/lib/messages.ar.ts`, `docs/guide/ar/` or `ar` fields in whatsNew.json, whose author is not Sevag Barsoumian.
-- Review those Arabic texts against the glossary and the interface names; fix them in the batch, and list each one in the Word file with the old text, the new text and why (e.g. "شطب → شطف").
-- If they are fine, list them as "checked, no change".
+- Review those Arabic texts against the glossary and the interface names; fix them in the batch, and say in the message what kind of errors were fixed and how much was actually read.
+- Say which parts were only term-checked and not read.
 
-## Guide pictures (check every evening)
+## Guide pictures (check every batch)
 The guide uses one picture per `(shot:name)`. Arabic pictures live in `docs/guide/images/ar/<name>.webp`; English ones in `docs/guide/images/en/`. Without an Arabic picture the English one is shown.
 Check:
 - English pictures with no Arabic version (`ls docs/guide/images/en` vs `ar`).
@@ -45,12 +44,12 @@ If any: try to make the Arabic picture with the adapted screenshot tool in `pict
 If a picture cannot be made, do not block the batch: list the picture names in the message to Sevag as "still English".
 
 ## Checks before finishing
-- `npm run i18n:status -- ar`, `npx vitest run --config tests/vitest.config.ts tests/unit/whatsNew.test.ts tests/unit/updatePreview.test.ts`, `npm run guide`, `python3 validate_guide.py <repo>`.
+- `npm run i18n:status -- ar`, `npx vitest run --config tests/vitest.config.ts whatsNew i18nLanguages guide updatePreview`, `npm run guide`, `npm run typecheck`, `python3 validate_guide.py <repo>`.
 
 ## What Sevag gets
-- A Word review file: English next to Arabic, grouped as Interface / Release notes / Guide. Build it with `node review-docx.js data.json out.docx`
-  (data.json: {"title","intro","sections":[{"title","rows":[{"key","en","ar"}]}]}; the first line of en/ar is shown bold).
-- Push the branch to the fork, send the Word file, and a short message: what was new upstream (version numbers), how many items were translated, anything he must decide, and a prefilled compare link:
+- No full review file (Sevag, 28 Nov 2026). Send only the doubtful sentences or terms.
+- Present them as a table: the full English sentence on one side, the full Arabic sentence on the other, with no English words inside the Arabic (Sevag, 5 Dec 2026).
+- Push the branch to the fork and send a short message: what was new upstream (version numbers), how many items were translated, anything he must decide, and a prefilled compare link:
   https://github.com/henmedia/layerling/compare/main...sevagjb:layerling:<branch>?expand=1&title=...&body=...
 - If nothing is new: no branch, just a one-line "nothing new for Arabic today (upstream at <version>)".
 
