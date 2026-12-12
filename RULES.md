@@ -34,6 +34,9 @@ Stefan and other contributors sometimes add Arabic themselves (first drafts, oft
 - Review those Arabic texts against the glossary and the interface names; fix them in the batch, and say in the message what kind of errors were fixed and how much was actually read.
 - Say which parts were only term-checked and not read.
 
+## Full read before every pull request (Sevag, 12 Dec 2026)
+Before giving him the pull request, read all Arabic interface strings that are new or changed since the last merged batch, not only term-check them. Fix clear errors, bring him only the doubtful ones, and give him the list of changes to paste into the pull request.
+
 ## Guide pictures (check every batch)
 The guide uses one picture per `(shot:name)`. Arabic pictures live in `docs/guide/images/ar/<name>.webp`; English ones in `docs/guide/images/en/`. Without an Arabic picture the English one is shown.
 Check:
